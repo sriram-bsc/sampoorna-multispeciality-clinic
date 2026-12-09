@@ -16,15 +16,15 @@
   <p class="text-center">Fill the Details,We Call you back!</p>
 
   <div class="card p-4 shadow">
-    <form onsubmit="bookNow(event)">
+    <form onsubmit="BookNow(event)">
       <label>Full Name: *</label>
-      <input type="text" class="form-control mb-3" placeholder="Name" required>
+      <input id="name" type="text" class="form-control mb-3" placeholder="Name" required>
 
       <label>Phone Number: *</label>
-      <input type="tel" class="form-control mb-3" placeholder="Number" required>
+      <input id="phone" type="tel" class="form-control mb-3" placeholder="Number" required>
 
       <label>Age:</label>
-      <input type="number" class="form-control mb-3" placeholder="age">
+      <input id="age" type="number" class="form-control mb-3" placeholder="age">
 
       <label>Gender: *</label><br>
       <div class="mb-3">
@@ -34,10 +34,10 @@
       </div>
 
       <label>Address: *</label>
-      <textarea class="form-control mb-3" rows="3" placeholder="Full Address..." required></textarea>
+      <textarea id="address" class="form-control mb-3" rows="3" placeholder="Full Address..." required></textarea>
 
       <label>Select Department: *</label>
-      <select class="form-control mb-3">
+      <select id="dept" class="form-control mb-3">
         <option>General Medicine</option>
         <option>Dental</option>
         <option>Eye Care</option>
@@ -47,19 +47,29 @@
       </select>
 
       <label>Appointment Date:</label>
-      <input type="date" class="form-control mb-3">
+      <input id="date" type="date" class="form-control mb-3">
 
       <button class="btn btn-success w-100">Book Now</button>
     </form>
     <div id="successMsg" class="alert alert-success mt-3" style="display:none;"></div>
   </div>
 </div>
-
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script> 
 <script>
-function bookNow(e){
+function BookNow(e){
   e.preventDefault();
-  document.getElementById('successMsg').style.display='block';
-  document.getElementById('successMsg').innerHTML="Welcome! Appointment Booking Success! We Call You back!";
+  let name = document.getElementById('name').value;
+  let phone = document.getElementById('phone').value;
+  let dept = document.getElementById('dept').value;
+  let gender = document.querySelector('input[name="gender"]:checked').value;
+  let address = document.getElementById('address').value;
+  let date = document.getElementById('date').value;
+
+  let msg = "Welcom! New Appointment \nName: " + name + "\nPhone: " + phone + "\nDepartment: " + dept + "\nGender: " + gender + "\nAddress: " + address + "\nDate: " + date;
+
+  window.open("https://wa.me/919342227404?text=" + encodeURIComponent(msg), "_blank");
+
+  document.getElementById('successMsg').style.display = 'block';
 }
 </script>
 </body>
