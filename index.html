@@ -26,11 +26,11 @@
             <p><b><u>Your Health,Our Priority</u></b></p>
             <p>Compassinate care,advanced Treatment,<br>and experienced Doctors for you and your family.Book apponiment,consult Specialist,and prioritize your well-being with trusted health survices.
             </p>
-            <button style="background-color: green; border-radius: 10px; padding: 5px; width: 160px;"><b>Book Appointment</b></button>
-            <button class="btn btn-warning"><b>Call Now</b></button>
+            <a href="appoinment.html" style="background-color: green; color: white; text-decoration: none;border-radius: 10px; padding: 8px; width: 160px;display: inline-block;text-align: center;"><b>Book Appoinment</b></a>
+            <a href="tel:+9342227404" class="btn btn-warning"><b>Call Now</b></a>
         </div>
     </div>
-
+  
     <div class="container mt-5" id="Specialisties" >
         <h2 class="text-center mb-4">Our Specialities</h2>
         <div  style="width: 80px; height: 4px; background: green; margin: 10px auto;  border-radius: 10px;"></div>
@@ -84,7 +84,7 @@
                         <div class="card text-center">
                             <div class="card-body">
                                 <img src="sriram-removebg-preview.png" style="width: 100px;">
-                                <h2 style="font-size: 20px;">Dr.Sriram M.B.B.S.,M.S,(Child CARE),child surgon.</h2>
+                                <h2 style="font-size: 20px;">Dr.Sriram M.B.B.S.,M.S,(Child CARE),child surgon,DNB.</h2>
                                 <p><b>Child care.</b></p>
                             </div>
                         </div>
@@ -100,34 +100,8 @@
                     </div>
                 </div>
             </div>
-            <div class="container mt-5 mb-5">
-                <h2 class="text-center mb-5">Book Appoiment</h2>
-                <div  style="width: 80px; height: 4px; background: green; margin: 10px auto;  border-radius: 10px;"></div>
-                <div class="card p-4">
-                    <form>
-                        <label>Your Name:</label>
-                        <input type="text" id="name" class="form-control mb-3" placeholder="Name">
-                        <label>Phone Number:</label>
-                        <input  type="number" id="phone" class="form-control mb-3" placeholder="Phone number">
-                        <label>Select Department</label>
-                        <select id="dept" class="form-control mb-3">
-                            <option>General Medicine</option>
-                            <option>Child Care</option>
-                            <option>Ortho Care</option>
-                     </select>
-                     <label>Age:</label>
-                     <input type="number" class="form-control mb-3" placeholder="Age">
-                     <label>Gender:</label>
-                     <select>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Baby</option>
-                     </select><br><br>
-                     <button type="button" onclick="BookNow()" class="btn btn-outline-success" style="text-align: center;">Book Now</button>
-                    </form>
-                </div>
-            </div>
-            <footer class="bg-success text-white text-center py-5" style="width: 100%;">
+            
+            <footer class="bg-success text-white text-center py-5" style="width: 200%;">
                 <div>
                 <h2>Sampoorna Clinic-Karambakkudi</h2>
                 <p>Timing:Morning 10 AM- 1 PM | 2 PM -10 PM</p>
@@ -139,16 +113,17 @@
     </div>
    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script> 
    <script>
-       function BookNow(){
+       function BookNow(e){
+        if(e)e.preventDefault();
 
-        var name=document.getElementById ("name").value;
-        var phone=document.getElementById ("phone").value;
-        var dept=document.getElementById("dept").value;
+        let name=document.getElementById ("name").value;
+        let phone=document.getElementById ("phone").value;
+        let dept=document.getElementById("dept").value;
                          
-        var msg="Hi.Appoinment BookNow.name:" + name +".Phone:" + phone + ".Department:" + dept;
+        let msg="name:" + name +".Phone:" + phone + ".Department:" + dept;
 
 
-        window.open("https://wa.me/919342227404?text=" + encodeURIComponent(msg));
+        window.location.href="https://wa.me/919342227404?text=" + encodeURIComponent(msg);
     
     }
    </script>
