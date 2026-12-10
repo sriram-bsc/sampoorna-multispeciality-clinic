@@ -64,7 +64,17 @@ function BookNow(e){
   let gender = document.querySelector('input[name="gender"]:checked').value;
   let address = document.getElementById('address').value;
   let date = document.getElementById('date').value;
-
+   // Admin ku save pannurathu
+  let apps = JSON.parse(localStorage.getItem("appointments") || "[]");
+  apps.push({
+    name: name,
+    phone: phone,
+    gender: gender,
+    department: dept,
+    address: address,
+    date: date
+  });
+  localStorage.setItem("appointments", JSON.stringify(apps));
   let msg = "Welcom! New Appointment \nName: " + name + "\nPhone: " + phone + "\nDepartment: " + dept + "\nGender: " + gender + "\nAddress: " + address + "\nDate: " + date;
 
   window.open("https://wa.me/919342227404?text=" + encodeURIComponent(msg), "_blank");
